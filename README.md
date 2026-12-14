@@ -1,6 +1,6 @@
 # OHub
 
-**OHub** is the public developer and partner documentation repository for the Otya ecosystem. It is maintained separately at [`OtyaHQ/OHub`](https://github.com/OtyaHQ/OHub). **OWeb** is the separate public website and browser-frontend source repository at [`OtyaHQ/OWeb`](https://github.com/OtyaHQ/OWeb). OHub publishes public documentation, safe examples, product guidance and integration information—not website application code, private operations or administrative controls.
+**OHub** is the public developer and partner documentation repository for the Otya ecosystem. It is maintained separately at [`OtyaHQ/OHub`](https://github.com/OtyaHQ/OHub). **OWeb** is the separate Opoint browser-workspace source repository at [`OtyaHQ/OWeb`](https://github.com/OtyaHQ/OWeb). OWeb supports the existing Otya ecosystem profile and a future customer-owned standalone profile; it is not the public Otya corporate website. OHub publishes public documentation, safe examples, product guidance and integration information—not product application code, private operations or administrative controls.
 
 > Otya master branding follows the owner-approved original artwork. See [the Otya brand identity standard](BRAND_IDENTITY.md). Do not use substitute or redrawn logos.
 
@@ -42,19 +42,19 @@ OHub remains the public developer and partner documentation repository. It is no
 
 A separate public repository named [`.github`](https://github.com/OtyaHQ/.github) now hosts the OtyaHQ organization profile at `profile/README.md`. Public community-health templates and reusable workflows may be added there after review. This special repository complements OHub; it does not replace the public documentation hub.
 
-Keep OHub focused on public product documentation, safe API examples, partner guidance and release information. OWeb is the separate public website application and its own source repository; OHub is the documentation hub, not that application. Browser requests are intended to use OWeb same-origin server routes and private OEnd service bindings; the current OWeb shell does not yet implement that authenticated BFF.
+Keep OHub focused on public product documentation, safe API examples, partner guidance and release information. OWeb is the separate Opoint browser-workspace source repository; the public corporate website remains on its existing OEnd asset route. OHub is the documentation hub, not the browser client. OWeb's static shell does not yet implement its authenticated BFF/session boundary.
 
 ## Canonical product names
 
 - **Otya** — umbrella brand for the connected ecosystem.
-- **OWeb** — separate public Otya website application and browser-frontend source repository at [`OtyaHQ/OWeb`](https://github.com/OtyaHQ/OWeb). The repository currently contains an initial static portal/workspace shell; live Opoint sessions and business workflows are not yet implemented.
-- **Opoint** — private internal company ERP, workforce, retail and agency-operations application for Otya only; not a public SaaS.
+- **OWeb** — separate Opoint browser-workspace source repository at [`OtyaHQ/OWeb`](https://github.com/OtyaHQ/OWeb). It targets the existing Otya ecosystem profile and a future isolated customer-owned profile. The current repository contains only an initial static workspace shell; live Opoint sessions and business workflows are not yet implemented.
+- **Opoint** — business application for workforce, retail, inventory and agency operations. The existing Otya-operated deployment remains private; future standalone customer installations are isolated per company and are not a shared multi-customer SaaS.
 - **Omy Play** — local-first media application.
 - **Otya OS** — unified platform and shared experience.
 - **O** — private owner-AI application.
 - **OEnd** — shared backend, service integration and infrastructure; it hosts the OID identity service.
 - **OID** — shared account identity, verified-email sign-in and authenticator security; Telegram is used for announcements, posts, product/release updates and events only.
-- **OHub** — this public developer and partner documentation surface. OHub documentation is distinct from the OWeb website application.
+- **OHub** — this public developer and partner documentation surface. OHub documentation is distinct from the OWeb Opoint browser workspace.
 
 Product data and privileges remain isolated. OHub contains only intentionally public contracts, samples and guidance. It must never contain private operational inventories, credentials, signing material, personal data, customer financial data or owner-only AI tools.
 
@@ -70,7 +70,7 @@ Product data and privileges remain isolated. OHub contains only intentionally pu
 
 Do not commit or print production credentials, API keys, signing material, tokens, service-account files, private source code, internal infrastructure inventories, private endpoints, administrative procedures, user data, crash payloads or account-recovery material.
 
-As application and owner-source repositories transition to private, OHub remains the stable public developer hub and the separate `.github` repository hosts the public organisation profile. Public workflows in OWeb and `.github` must operate only on public inputs unless a separately reviewed security design explicitly permits otherwise.
+As application and owner-source repositories transition to private, OHub remains the stable public developer hub and the separate `.github` repository hosts the public organisation profile. Public OHub and `.github` documentation workflows must operate only on public inputs unless a separately reviewed security design explicitly permits otherwise.
 
 ## Release status
 

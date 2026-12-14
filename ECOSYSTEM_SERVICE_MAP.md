@@ -4,17 +4,17 @@ This page describes the intended roles of Otya products for developers, partners
 
 ## One connected ecosystem
 
-The Otya ecosystem is a connected family of products and internal services. **Omy Play is the only public software product for general public use. Opoint is private internal company software for Otya's own retail, workforce and agency operations; it is not a public SaaS or a self-service product for other companies.** Shared identity or navigation does not mean every service shares all data. Legal ownership and registration details are intentionally not stated on this product map.
+The Otya ecosystem is a connected family of products and internal services. Opoint is a business-application distribution, not a shared multi-customer SaaS: the existing Otya-operated profile remains private, while future standalone installs are isolated per customer company with customer-owned infrastructure and data. Shared identity or navigation does not mean every service shares all data. Legal ownership and registration details are intentionally not stated on this product map.
 
 | Product/service | Public purpose | Integration principle |
 |---|---|---|
 | **Otya ecosystem** | Unified experience across the Otya family | Consistent identity, design and service discovery |
-| **OWeb** | Public Otya website and browser-facing web application frontend | Owns page rendering, navigation, accessibility, SEO and same-origin server routes; it does not own product data or privileged integrations |
+| **OWeb** | Authenticated Opoint browser workspace for Otya's current profile and future customer-owned installs | Same-origin browser client/BFF; Opoint owns business data and authorization. The public corporate website remains on the current OEnd asset route. |
 | **Otya End** | Backend-only API gateway and shared integration layer | Owns versioned API contracts, private service orchestration, webhooks and shared server-side capabilities; no public website UI |
-| **Opoint** | Private internal ERP, workforce, retail and agency operations for Otya only; not offered as a public SaaS | Restricted to authorised Otya personnel; financial execution remains gated behind partner approval and reconciliation |
+| **Opoint** | Business application for workforce, retail, inventory and agency operations; not a shared multi-customer SaaS | Existing Otya-operated profile remains private; future standalone installs are isolated per customer company with customer-owned data/providers. Financial execution remains gated behind partner approval and reconciliation. |
 | **Omy Play** | Media and entertainment product for audio/video, private media and device-to-device sharing | Core playback remains useful offline; account/cloud features are optional |
 | **Leo / O** | Private owner-facing AI coordinator | Owner-only tools stay private and require server-side authorization |
-| **OHub** | Public developer and partner information | Publish safe docs, integration guidance and public release information; separate from the OWeb website app |
+| **OHub** | Public developer and partner information | Publish safe docs, integration guidance and public release information; separate from the OWeb Opoint browser workspace |
 | **Resend** | Transactional email delivery and event visibility | Email integration is server-side; secrets and private delivery payloads stay protected |
 | **Payment partners** | Approved provider rails for agency services | Provider adapters are replaceable; status is confirmed by trusted provider evidence, not UI optimism |
 
@@ -34,7 +34,7 @@ Leo may coordinate cross-product health checks, repository changes, incident ana
 
 The canonical architecture index is maintained in [OEnd](https://github.com/OtyaHQ/OEnd/blob/main/docs/architecture/README.md). It is the source of truth for service boundaries, website extraction, API routing, identity integration and operational migration gates.
 
-- Web browsers call OWeb same-origin routes only; OWeb's server-side layer calls OEnd through a private Cloudflare Service Binding.
+- Web browsers call OWeb same-origin routes only. The current Otya ecosystem profile can route privately through OEnd; standalone customer installs route through that customer's Opoint API and local identity boundary.
 - Native clients use one public API hostname and one versioned OEnd contract.
 - OEnd routes to OID and product-domain services privately. Product Workers and databases are not exposed to browsers.
 - Routine site content—navigation, page sections, product cards, announcements, FAQs, downloads and SEO metadata—should be versioned and published dynamically without a code deployment.
