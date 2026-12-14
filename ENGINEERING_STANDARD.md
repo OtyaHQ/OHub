@@ -10,9 +10,9 @@ This document defines the shared engineering expectations for Otya products. It 
 | Product | Responsibility | Data boundary |
 | --- | --- | --- |
 | **Otya ecosystem** | Shared product experience and platform conventions | Does not become a universal store for every product's private records |
-| **OWeb** | Public website and browser-facing web application frontend | Owns UI, routing, accessibility and SEO; does not own identity, product data or provider credentials |
+| **OWeb** | Authenticated Opoint browser workspace for existing Otya and future customer-owned profiles | Same-origin browser client/BFF only; Opoint owns business data and authorization. The public corporate website remains on OEnd's current asset route. |
 | **Otya End** | Backend-only API gateway, service contracts, integrations, notifications and platform operations | Owns shared platform data and operational records; no website UI or marketing pages |
-| **Opoint** | Retail, inventory, staff, cash control and future agency operations | Business records and financial ledgers belong to Opoint |
+| **Opoint** | Business application for workforce, retail, inventory, cash control and agency operations | Existing Otya-operated OEnd/OID profile remains intact; future standalone installations are isolated per customer company. Business records and financial ledgers belong to Opoint. |
 | **Omy Play** | Independent media and entertainment product | Core playback and private media stay device-local; optional connected features are explicitly scoped |
 | **O** | Private owner-facing intelligence and approved company operations | Owner context and privileged tools remain private |
 | **OHub** | Public developer and partner information | Public documentation only; no secrets, private endpoints or customer records; distinct from OWeb |
@@ -23,8 +23,8 @@ A shared Otya account does not grant automatic access to every product. Each pro
 
 Refer to the [canonical Otya architecture index](https://github.com/OtyaHQ/OEnd/blob/main/docs/architecture/README.md) for detailed routing, service ownership and migration decisions. This standard states the shared rules; the architecture index owns the detailed implementation map.
 
-- OWeb owns the public website, web UI, server-side rendering and browser-facing backend-for-frontend routes.
-- Browser JavaScript calls same-origin OWeb routes. The OWeb server uses a private Service Binding to OEnd; browsers do not call product Workers, databases, Resend or payment providers directly.
+- OWeb owns the Opoint browser workspace and its same-origin BFF/session boundary. It does not own the public corporate website.
+- Browser JavaScript calls same-origin OWeb routes. The Otya ecosystem profile may use a private OEnd Service Binding; standalone customer profiles use that customer's Opoint API and local identity by default. Browsers do not call product Workers, databases or payment providers directly.
 - OEnd owns the backend API gateway at one public API hostname for native clients and approved external integrations. Internal product services are accessed through private Service Bindings.
 - Use one versioned OpenAPI contract with product route groups. Do not create a separate public API hostname or gateway for each product.
 - Dynamic public content must be editable and published through a permission-controlled workflow with version history, audit records, cache invalidation and rollback. Routine content changes must not require a website code deployment.
